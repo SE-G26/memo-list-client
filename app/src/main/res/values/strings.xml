@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">memo-list</string>
+    <string name="server_addr">https://memo-list.top</string>
+</resources>
