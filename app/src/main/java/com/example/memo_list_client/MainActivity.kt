@@ -16,6 +16,7 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -63,8 +64,8 @@ fun WebDisplay(url: String) {
     AndroidView(
         modifier = Modifier
             .fillMaxSize()
-            // 关键：自动避开顶部的状态栏和底部的导航栏，防止内容被遮挡
-            .systemBarsPadding(),
+            .systemBarsPadding()
+            .imePadding(),
         factory = { context ->
             val cookieManager = CookieManager.getInstance()
             cookieManager.setAcceptCookie(true) // 允许使用 Cookie
@@ -150,6 +151,9 @@ fun WebDisplay(url: String) {
                     loadWithOverviewMode = true
                     useWideViewPort = true
                 }
+
+                isFocusable = true
+                isFocusableInTouchMode = true
 
                 loadUrl(url)
                 // 将创建好的实例赋值给变量，供 BackHandler 使用
